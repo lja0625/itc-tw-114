@@ -1,0 +1,734 @@
+<xml xmlns="https://developers.google.com/blockly/xml">
+  <variables>
+    <variable id="/%#5k/;YaKPNP86HluZ9">計算1</variable>
+    <variable id="W=t8V}^drz5K@5%YCEx1">a</variable>
+    <variable id="{262IAXo$+U/*`i5WG_U">剩的錢</variable>
+    <variable id="_0ztY5A$cdQUSju,QR$:">j</variable>
+    <variable id="Ox8Ck0rVwZSQIo0}|xH.">可買數</variable>
+    <variable id="wqmU?;YyN^bn4O^;lR;Z">數量</variable>
+    <variable id="o7*jrTv4|n}NJx?:ta*!">商品價格</variable>
+    <variable id="uL|,^xcqS[2Pd8BD8uc$">商品數量</variable>
+    <variable id="MH_jKLJ!9ss~_*Tnk8.+">商品價格(排序後)</variable>
+    <variable id="Hww_?.([iju5N=u#p0^P">商品數量(排序後</variable>
+    <variable id="tPJGOzm4`Nt.$mYfL?p$">i</variable>
+  </variables>
+  <block type="procedures_callnoreturn" id="#8-P(Jt)ut{}c)v@D?z~" x="238" y="37">
+    <mutation name="初始"></mutation>
+    <next>
+      <block type="sensing_askandwait" id="={eficdS?B;0MJ#;PL*M">
+        <next>
+          <block type="variables_set" id="Xhn$75J^_?bF2kSrDWs}">
+            <field name="VAR" id="{262IAXo$+U/*`i5WG_U">剩的錢</field>
+            <value name="VALUE">
+              <block type="sensing_answer" id="Mn(AXC|OHxB_ypJ{zP7^"></block>
+            </value>
+            <next>
+              <block type="sensing_askandwait" id="UvGIO5zlvD]idCLT[516">
+                <next>
+                  <block type="variables_set" id="V]pk/0;|vyf./UN_v`HI">
+                    <field name="VAR" id="wqmU?;YyN^bn4O^;lR;Z">數量</field>
+                    <value name="VALUE">
+                      <block type="sensing_answer" id="mj?bUs!T*-}T.Uyn%THS"></block>
+                    </value>
+                    <next>
+                      <block type="controls_repeat_ext" id="Ol3!(-/[(FO306!o{xqh">
+                        <value name="TIMES">
+                          <shadow type="math_number" id="[qwynApaRiaHPu#odr8x">
+                            <field name="NUM">10</field>
+                          </shadow>
+                          <block type="variables_get" id="[J=D.?#}dyF]`TZGgXx#">
+                            <field name="VAR" id="wqmU?;YyN^bn4O^;lR;Z">數量</field>
+                          </block>
+                        </value>
+                        <statement name="DO">
+                          <block type="sensing_askandwait" id="b|F~?^j.jTn)u{-gpr+0">
+                            <next>
+                              <block type="lists_setIndex" id="FkSmsDOT%{2/wCFq`tal">
+                                <mutation at="false"></mutation>
+                                <field name="MODE">INSERT</field>
+                                <field name="WHERE">LAST</field>
+                                <value name="LIST">
+                                  <block type="variables_get" id="g9;FeY8fwsg,u|r`6)D3">
+                                    <field name="VAR" id="o7*jrTv4|n}NJx?:ta*!">商品價格</field>
+                                  </block>
+                                </value>
+                                <value name="TO">
+                                  <block type="sensing_answer" id="e$zaE;,iK*MwO%U1Py4g"></block>
+                                </value>
+                                <next>
+                                  <block type="lists_setIndex" id="W=s9P$R$k034HPyQXI.!">
+                                    <mutation at="false"></mutation>
+                                    <field name="MODE">INSERT</field>
+                                    <field name="WHERE">LAST</field>
+                                    <value name="LIST">
+                                      <block type="variables_get" id="h/NR?I2]KevbQem#DD?V">
+                                        <field name="VAR" id="MH_jKLJ!9ss~_*Tnk8.+">商品價格(排序後)</field>
+                                      </block>
+                                    </value>
+                                    <value name="TO">
+                                      <block type="sensing_answer" id="TwkX/p%5HNNU@5?Aqd`B"></block>
+                                    </value>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </statement>
+                        <next>
+                          <block type="variables_set" id="}+zF9p$~4Df+A:S.X}w`">
+                            <field name="VAR" id="MH_jKLJ!9ss~_*Tnk8.+">商品價格(排序後)</field>
+                            <value name="VALUE">
+                              <block type="lists_sort" id="(S`Vmt)De/ao2vCrK55A">
+                                <field name="TYPE">NUMERIC</field>
+                                <field name="DIRECTION">1</field>
+                                <value name="LIST">
+                                  <block type="variables_get" id="~ufdULYw0=S/O=IUc0;L">
+                                    <field name="VAR" id="MH_jKLJ!9ss~_*Tnk8.+">商品價格(排序後)</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="controls_if" id="KwHv;+F%O37L,(S[L-}_">
+                                <value name="IF0">
+                                  <block type="logic_compare" id="lN(bGaw07PcL;IP5e{pG">
+                                    <field name="OP">LT</field>
+                                    <value name="A">
+                                      <block type="lists_getIndex" id="x,(zn*qbnI{1O4GT,Wfn">
+                                        <mutation statement="false" at="false"></mutation>
+                                        <field name="MODE">GET</field>
+                                        <field name="WHERE">FIRST</field>
+                                        <value name="VALUE">
+                                          <block type="variables_get" id="wq0N2F$T^[WlGK$dQO?e">
+                                            <field name="VAR" id="MH_jKLJ!9ss~_*Tnk8.+">商品價格(排序後)</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <value name="B">
+                                      <block type="variables_get" id=":ELGvF:0@#yoXGtu]BVN">
+                                        <field name="VAR" id="{262IAXo$+U/*`i5WG_U">剩的錢</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <statement name="DO0">
+                                  <block type="controls_repeat_ext" id="Yb|sd:RO,]TPofR/.eQ]">
+                                    <value name="TIMES">
+                                      <shadow type="math_number">
+                                        <field name="NUM">10</field>
+                                      </shadow>
+                                      <block type="variables_get" id="L-Wai`E/,}n20~%:nH;t">
+                                        <field name="VAR" id="wqmU?;YyN^bn4O^;lR;Z">數量</field>
+                                      </block>
+                                    </value>
+                                    <statement name="DO">
+                                      <block type="sensing_askandwait" id="ig%]Zh?y$UB^t3fLY+mp">
+                                        <next>
+                                          <block type="lists_setIndex" id="y[CSpKzLM2SQRjhL2#mT">
+                                            <mutation at="false"></mutation>
+                                            <field name="MODE">INSERT</field>
+                                            <field name="WHERE">LAST</field>
+                                            <value name="LIST">
+                                              <block type="variables_get" id="4KVe6-Wr$r3UjMU0,x/Z">
+                                                <field name="VAR" id="uL|,^xcqS[2Pd8BD8uc$">商品數量</field>
+                                              </block>
+                                            </value>
+                                            <value name="TO">
+                                              <block type="sensing_answer" id="HLr)|D@75BofjR=4}C1a"></block>
+                                            </value>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </statement>
+                                    <next>
+                                      <block type="controls_for" id="cLYJOhZA{DDm9k4u}A^-">
+                                        <field name="VAR" id="tPJGOzm4`Nt.$mYfL?p$">i</field>
+                                        <value name="FROM">
+                                          <shadow type="math_number" id="=BiJGrz1$fkGWwWOkrVV">
+                                            <field name="NUM">1</field>
+                                          </shadow>
+                                        </value>
+                                        <value name="TO">
+                                          <shadow type="math_number" id="[f/Ibac]LN@IO$mSj[5b">
+                                            <field name="NUM">10</field>
+                                          </shadow>
+                                          <block type="variables_get" id="e@FX,_06=ZUu;kS,uj+p">
+                                            <field name="VAR" id="wqmU?;YyN^bn4O^;lR;Z">數量</field>
+                                          </block>
+                                        </value>
+                                        <value name="BY">
+                                          <shadow type="math_number" id="b`lg_(|-#~S%K}3i*W2p">
+                                            <field name="NUM">1</field>
+                                          </shadow>
+                                        </value>
+                                        <statement name="DO">
+                                          <block type="variables_set" id="hjDcOCU.,Mdf*r.$Lg7l">
+                                            <field name="VAR" id="_0ztY5A$cdQUSju,QR$:">j</field>
+                                            <value name="VALUE">
+                                              <block type="math_number" id="a=quaWV=igk5(#z1Fppu">
+                                                <field name="NUM">1</field>
+                                              </block>
+                                            </value>
+                                            <next>
+                                              <block type="controls_whileUntil" id="cqIT5KfP!{_a_LuaHc%{">
+                                                <field name="MODE">UNTIL</field>
+                                                <value name="BOOL">
+                                                  <block type="logic_compare" id="nswXk.l`,f#3h;hu7BSF">
+                                                    <field name="OP">EQ</field>
+                                                    <value name="A">
+                                                      <block type="lists_getIndex" id="Gyx5}FI4n$v}nY28XxT%">
+                                                        <mutation statement="false" at="true"></mutation>
+                                                        <field name="MODE">GET</field>
+                                                        <field name="WHERE">FROM_START</field>
+                                                        <value name="VALUE">
+                                                          <block type="variables_get" id="8k1{UG[$MX,_Q:kv?e1K">
+                                                            <field name="VAR" id="MH_jKLJ!9ss~_*Tnk8.+">商品價格(排序後)</field>
+                                                          </block>
+                                                        </value>
+                                                        <value name="AT">
+                                                          <block type="variables_get" id="7tRTzN0dKdWEF,WV3,Y@">
+                                                            <field name="VAR" id="tPJGOzm4`Nt.$mYfL?p$">i</field>
+                                                          </block>
+                                                        </value>
+                                                      </block>
+                                                    </value>
+                                                    <value name="B">
+                                                      <block type="lists_getIndex" id="@%Q%3@.~3mH7lFMWIPGc">
+                                                        <mutation statement="false" at="true"></mutation>
+                                                        <field name="MODE">GET</field>
+                                                        <field name="WHERE">FROM_START</field>
+                                                        <value name="VALUE">
+                                                          <block type="variables_get" id="@:mFb?kO+MQ{IX*+iNKF">
+                                                            <field name="VAR" id="o7*jrTv4|n}NJx?:ta*!">商品價格</field>
+                                                          </block>
+                                                        </value>
+                                                        <value name="AT">
+                                                          <block type="variables_get" id="`s0|?@KJXKXLh[lpw)l,">
+                                                            <field name="VAR" id="_0ztY5A$cdQUSju,QR$:">j</field>
+                                                          </block>
+                                                        </value>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </value>
+                                                <statement name="DO">
+                                                  <block type="math_change" id="twK1z@GY5bQ`~eE$s1~y">
+                                                    <field name="VAR" id="_0ztY5A$cdQUSju,QR$:">j</field>
+                                                    <value name="DELTA">
+                                                      <shadow type="math_number" id="VC$]ilTAZ1vkFQ[TZ?AU">
+                                                        <field name="NUM">1</field>
+                                                      </shadow>
+                                                    </value>
+                                                  </block>
+                                                </statement>
+                                                <next>
+                                                  <block type="lists_setIndex" id="PO#KD/uRc}Zt/+HdOe[6">
+                                                    <mutation at="false"></mutation>
+                                                    <field name="MODE">INSERT</field>
+                                                    <field name="WHERE">LAST</field>
+                                                    <value name="LIST">
+                                                      <block type="variables_get" id="fY{JZ)iOT}dV3Y;;-NH@">
+                                                        <field name="VAR" id="Hww_?.([iju5N=u#p0^P">商品數量(排序後</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="TO">
+                                                      <block type="lists_getIndex" id="{F=r!!{e3|0dg4|JXG+R">
+                                                        <mutation statement="false" at="true"></mutation>
+                                                        <field name="MODE">GET</field>
+                                                        <field name="WHERE">FROM_START</field>
+                                                        <value name="VALUE">
+                                                          <block type="variables_get" id="F*Hl]oWd(/1!pb492;yh">
+                                                            <field name="VAR" id="uL|,^xcqS[2Pd8BD8uc$">商品數量</field>
+                                                          </block>
+                                                        </value>
+                                                        <value name="AT">
+                                                          <block type="variables_get" id="gk`ImXVc|QfimfFR^@zt">
+                                                            <field name="VAR" id="_0ztY5A$cdQUSju,QR$:">j</field>
+                                                          </block>
+                                                        </value>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </next>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </statement>
+                                        <next>
+                                          <block type="procedures_callnoreturn" id="c!(ba(!L3SF45MjZd1Y[">
+                                            <mutation name="計算"></mutation>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </statement>
+                                <next>
+                                  <block type="looks_say" id="6bdk/tkjTR3uB;/M6cxQ">
+                                    <value name="TEXT">
+                                      <block type="variables_get" id="T5@?.wrL:}4t!4|MNfl!">
+                                        <field name="VAR" id="Ox8Ck0rVwZSQIo0}|xH.">可買數</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </next>
+  </block>
+  <block type="procedures_defnoreturn" id="ts9vGSL98v[eUs{i2Z@r" x="862" y="313">
+    <field name="NAME">初始</field>
+    <comment pinned="false" h="80" w="160">描述此函式...</comment>
+    <statement name="STACK">
+      <block type="variables_set" id="8:8oc@%cztQdW+R;7y.w">
+        <field name="VAR" id="/%#5k/;YaKPNP86HluZ9">計算1</field>
+        <value name="VALUE">
+          <block type="math_number" id="#(I-8:|kVA`TN7XSInHm">
+            <field name="NUM">0</field>
+          </block>
+        </value>
+        <next>
+          <block type="variables_set" id="mxhmT2s:@2~b~Dags__N">
+            <field name="VAR" id="{262IAXo$+U/*`i5WG_U">剩的錢</field>
+            <value name="VALUE">
+              <block type="math_number" id=",wa`[%%jtu]a}(oP`F1N">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+            <next>
+              <block type="variables_set" id="(c0E|}7[.+Oo!o9VjJY)">
+                <field name="VAR" id="Ox8Ck0rVwZSQIo0}|xH.">可買數</field>
+                <value name="VALUE">
+                  <block type="math_number" id="KCA6|3I}7;S1({=Ty8ls">
+                    <field name="NUM">0</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set" id="f|K*@e;0m#l}j7apr#sn">
+                    <field name="VAR" id="_0ztY5A$cdQUSju,QR$:">j</field>
+                    <value name="VALUE">
+                      <block type="math_number" id="jeYkM-=znG-/4+O$JkEK">
+                        <field name="NUM">1</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="variables_set" id="G.E81vyqIx.ff0qma1[;">
+                        <field name="VAR" id="W=t8V}^drz5K@5%YCEx1">a</field>
+                        <value name="VALUE">
+                          <block type="math_number" id=")@.1AA|!H!hLwz2]u~uP">
+                            <field name="NUM">1</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="variables_set" id="_CDc.yg)0sb/N-m($HJc">
+                            <field name="VAR" id="wqmU?;YyN^bn4O^;lR;Z">數量</field>
+                            <value name="VALUE">
+                              <block type="math_number" id="Ew6,nJdBSgWYr,54{RiF">
+                                <field name="NUM">0</field>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="variables_set" id="~X(Wr2tZ.StNi;N75+]|">
+                                <field name="VAR" id="o7*jrTv4|n}NJx?:ta*!">商品價格</field>
+                                <value name="VALUE">
+                                  <block type="lists_create_with" id="emNcWL?ZGrArNC*+6SyF">
+                                    <mutation items="0"></mutation>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="variables_set" id="RIJ*n(yx5tv9=5BQ.ro`">
+                                    <field name="VAR" id="uL|,^xcqS[2Pd8BD8uc$">商品數量</field>
+                                    <value name="VALUE">
+                                      <block type="lists_create_with" id="o}y*C{K5YY%]#knrN^9q">
+                                        <mutation items="0"></mutation>
+                                      </block>
+                                    </value>
+                                    <next>
+                                      <block type="variables_set" id="Wa2RvjEM_fh5FbnficZc">
+                                        <field name="VAR" id="MH_jKLJ!9ss~_*Tnk8.+">商品價格(排序後)</field>
+                                        <value name="VALUE">
+                                          <block type="lists_create_with" id="1C@Lp(7uoTk[ZeJ+$V+C">
+                                            <mutation items="0"></mutation>
+                                          </block>
+                                        </value>
+                                        <next>
+                                          <block type="variables_set" id="o4DG.LWhPcOm:?#KVIh?">
+                                            <field name="VAR" id="Hww_?.([iju5N=u#p0^P">商品數量(排序後</field>
+                                            <value name="VALUE">
+                                              <block type="lists_create_with" id="S6r;|mxZnKcCm5j_e[b0">
+                                                <mutation items="0"></mutation>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="controls_repeat_ext" id="{kl@I)NNvSF16yufm|74" disabled="true" x="1113" y="762">
+    <value name="TIMES">
+      <shadow type="math_number" id="*`LmFl1L]R;jHxJDZ_zX">
+        <field name="NUM">10</field>
+      </shadow>
+    </value>
+    <statement name="DO">
+      <block type="looks_say" id="[PF4[#:EmUKW/MK!^Nc0">
+        <value name="TEXT">
+          <block type="variables_get" id=",:A.zcuqJ#6iGsG)d42(">
+            <field name="VAR" id="_0ztY5A$cdQUSju,QR$:">j</field>
+          </block>
+        </value>
+        <next>
+          <block type="controls_for" id="L9A-xjTx3XMWEo|)+q2{">
+            <field name="VAR" id="_0ztY5A$cdQUSju,QR$:">j</field>
+            <value name="FROM">
+              <shadow type="math_number" id="=S#lu!51]~rin-+5j9~p">
+                <field name="NUM">1</field>
+              </shadow>
+            </value>
+            <value name="TO">
+              <shadow type="math_number" id="NN0v`,5mgGu=11Btl*:*">
+                <field name="NUM">10</field>
+              </shadow>
+              <block type="variables_get" id="DP)aTAK!_wXqGtL8{dEm">
+                <field name="VAR" id="wqmU?;YyN^bn4O^;lR;Z">數量</field>
+              </block>
+            </value>
+            <value name="BY">
+              <shadow type="math_number" id="1/2I93j`Q{;B{I*%3j3Q">
+                <field name="NUM">1</field>
+              </shadow>
+            </value>
+            <statement name="DO">
+              <block type="controls_if" id=")N@.lVvmJoMW.Yj~.1c8">
+                <value name="IF0">
+                  <block type="lists_getIndex" id="We@xC[on#%nh.C?rw)$H">
+                    <mutation statement="false" at="true"></mutation>
+                    <field name="MODE">GET</field>
+                    <field name="WHERE">FROM_START</field>
+                    <value name="VALUE">
+                      <block type="variables_get" id="w1wq$TDn1W4Rv4*;(m~$">
+                        <field name="VAR" id="uL|,^xcqS[2Pd8BD8uc$">商品數量</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </statement>
+            <next>
+              <block type="looks_say" id="6;k9FT:{fW7,I?)v|7(E">
+                <value name="TEXT">
+                  <block type="variables_get" id="Ck2kcL`|^h?Yo,rj$k!w">
+                    <field name="VAR" id="o7*jrTv4|n}NJx?:ta*!">商品價格</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="looks_say" id="Kl.=.dO76J`gKmL(@L#U">
+                    <value name="TEXT">
+                      <block type="variables_get" id="{CLOp8cZi*mKVA[1{Kar">
+                        <field name="VAR" id="uL|,^xcqS[2Pd8BD8uc$">商品數量</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="looks_say" id="O6{7{]_ck2LXNE4Dfg[i">
+                        <value name="TEXT">
+                          <block type="variables_get" id="O+y1s7=}4*z_UC6#z(^K">
+                            <field name="VAR" id="MH_jKLJ!9ss~_*Tnk8.+">商品價格(排序後)</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="looks_say" id=",Vt$KA=Y9;ioSR!c{Sx0">
+                            <value name="TEXT">
+                              <block type="variables_get" id="zm-9FmqE(y!2J{:@=DY(">
+                                <field name="VAR" id="Hww_?.([iju5N=u#p0^P">商品數量(排序後</field>
+                              </block>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="!{]@(t+P#uf2uJlzY^*R" x="62" y="1012">
+    <field name="NAME">計算</field>
+    <comment pinned="false" h="80" w="160">描述此函式...</comment>
+    <statement name="STACK">
+      <block type="variables_set" id="seN$gEz`ZMnp;|y-^?r!">
+        <field name="VAR" id="W=t8V}^drz5K@5%YCEx1">a</field>
+        <value name="VALUE">
+          <block type="math_number" id="*EZFJ@/?Pgt0N%[R.OAU">
+            <field name="NUM">1</field>
+          </block>
+        </value>
+        <next>
+          <block type="controls_whileUntil" id="XzcgGcgO1WJy#_]M]ayk">
+            <field name="MODE">UNTIL</field>
+            <value name="BOOL">
+              <block type="logic_compare" id="J0Fttcoc~4]$hvyZ!O2=">
+                <field name="OP">GT</field>
+                <value name="A">
+                  <block type="variables_get" id="H7$eeO?|p1EH1Vl:qtmF">
+                    <field name="VAR" id="W=t8V}^drz5K@5%YCEx1">a</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="variables_get" id="4?wRgu.2|.Po/a.ce#rt">
+                    <field name="VAR" id="wqmU?;YyN^bn4O^;lR;Z">數量</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO">
+              <block type="controls_if" id="B.S}_!K/HIw4WbEq(wN4">
+                <mutation else="1"></mutation>
+                <value name="IF0">
+                  <block type="logic_operation" id="0rytG/,K%fNg)%r[%QHw">
+                    <field name="OP">OR</field>
+                    <value name="A">
+                      <block type="logic_compare" id="QGnL0#otnX]u3Tut8-;.">
+                        <field name="OP">LT</field>
+                        <value name="A">
+                          <block type="math_arithmetic" id="TOqsh#23,?8~AO.rh$c(">
+                            <field name="OP">MINUS</field>
+                            <value name="A">
+                              <shadow type="math_number" id="vVg|ioNK@Z.}JEk=9Z_9">
+                                <field name="NUM">1</field>
+                              </shadow>
+                              <block type="variables_get" id="*SCBVH1;zD^Z%2sS(;gJ">
+                                <field name="VAR" id="{262IAXo$+U/*`i5WG_U">剩的錢</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <shadow type="math_number" id="=yyt^i9qr,qEEC{sIPby">
+                                <field name="NUM">1</field>
+                              </shadow>
+                              <block type="lists_getIndex" id=".L.+W!^sFs!R1EIM%!i@">
+                                <mutation statement="false" at="true"></mutation>
+                                <field name="MODE">GET</field>
+                                <field name="WHERE">FROM_START</field>
+                                <value name="VALUE">
+                                  <block type="variables_get" id="OgV9D.kB5NP6q#PP.O,9">
+                                    <field name="VAR" id="MH_jKLJ!9ss~_*Tnk8.+">商品價格(排序後)</field>
+                                  </block>
+                                </value>
+                                <value name="AT">
+                                  <block type="variables_get" id="8(*ZP5~(Rx|2S;L#MEim">
+                                    <field name="VAR" id="W=t8V}^drz5K@5%YCEx1">a</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="T247I:e;9%_SJ.:(Nd@,">
+                            <field name="NUM">0</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="logic_compare" id="8!BZ3=GlV7k,ZvEwTKM2">
+                        <field name="OP">EQ</field>
+                        <value name="A">
+                          <block type="math_number" id="s4AVd6wE#%,$k%285N3G">
+                            <field name="NUM">0</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="lists_getIndex" id="UfWGo[:is1zIXDD-Q(hw">
+                            <mutation statement="false" at="true"></mutation>
+                            <field name="MODE">GET</field>
+                            <field name="WHERE">FROM_START</field>
+                            <value name="VALUE">
+                              <block type="variables_get" id="f}$#zn4rVk4mP=209gx(">
+                                <field name="VAR" id="Hww_?.([iju5N=u#p0^P">商品數量(排序後</field>
+                              </block>
+                            </value>
+                            <value name="AT">
+                              <block type="variables_get" id="+~9S]@ZwOX-BJR~?Jp5R">
+                                <field name="VAR" id="W=t8V}^drz5K@5%YCEx1">a</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="math_change" id="qQA~1f.#{_g2_Ey%Z^_P">
+                    <field name="VAR" id="W=t8V}^drz5K@5%YCEx1">a</field>
+                    <value name="DELTA">
+                      <shadow type="math_number" id="K)x7Al!ZwaYQL?aZ[n?{">
+                        <field name="NUM">1</field>
+                      </shadow>
+                      <block type="math_number" id="4`IR8OQKo?Pa.*Kqc)N;">
+                        <field name="NUM">1</field>
+                      </block>
+                    </value>
+                  </block>
+                </statement>
+                <statement name="ELSE">
+                  <block type="variables_set" id="3]Q~Gyo};ZMS]jJflB94">
+                    <field name="VAR" id="/%#5k/;YaKPNP86HluZ9">計算1</field>
+                    <value name="VALUE">
+                      <block type="lists_getIndex" id="4WUa=H^EHubXD-5MFyi(">
+                        <mutation statement="false" at="true"></mutation>
+                        <field name="MODE">GET</field>
+                        <field name="WHERE">FROM_START</field>
+                        <value name="VALUE">
+                          <block type="variables_get" id="5(k]+9Sn3j7dIUyViZ5)">
+                            <field name="VAR" id="Hww_?.([iju5N=u#p0^P">商品數量(排序後</field>
+                          </block>
+                        </value>
+                        <value name="AT">
+                          <block type="variables_get" id="MkS}xn8nQDd9OVm#9hTl">
+                            <field name="VAR" id="W=t8V}^drz5K@5%YCEx1">a</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="lists_setIndex" id="i4w(a9m5Ql/;Y:^CchNC">
+                        <mutation at="true"></mutation>
+                        <field name="MODE">SET</field>
+                        <field name="WHERE">FROM_START</field>
+                        <value name="LIST">
+                          <block type="variables_get" id="vXK??i(6dq?!;)N%-y8{">
+                            <field name="VAR" id="Hww_?.([iju5N=u#p0^P">商品數量(排序後</field>
+                          </block>
+                        </value>
+                        <value name="AT">
+                          <block type="variables_get" id="hqEYMuCI,*W;2G5n9~l/">
+                            <field name="VAR" id="W=t8V}^drz5K@5%YCEx1">a</field>
+                          </block>
+                        </value>
+                        <value name="TO">
+                          <block type="math_arithmetic" id="1;[j@:Q-%a/RlMW)9haA">
+                            <field name="OP">MINUS</field>
+                            <value name="A">
+                              <shadow type="math_number" id="*Ms06d_,7psY683:knMd">
+                                <field name="NUM">1</field>
+                              </shadow>
+                              <block type="variables_get" id="X}NLZu|IS}y3^%y**7?s">
+                                <field name="VAR" id="/%#5k/;YaKPNP86HluZ9">計算1</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <shadow type="math_number" id="uCc!R,@M=J6WIu]sGu9+">
+                                <field name="NUM">1</field>
+                              </shadow>
+                            </value>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="variables_set" id="LW)E|VlyHbF{%c+,S`@v">
+                            <field name="VAR" id="{262IAXo$+U/*`i5WG_U">剩的錢</field>
+                            <value name="VALUE">
+                              <block type="math_arithmetic" id="{SMbMdPJE5lWpnj*aoFu">
+                                <field name="OP">MINUS</field>
+                                <value name="A">
+                                  <shadow type="math_number">
+                                    <field name="NUM">1</field>
+                                  </shadow>
+                                  <block type="variables_get" id="yk/nsS[H[n$+Ej6LR4*v">
+                                    <field name="VAR" id="{262IAXo$+U/*`i5WG_U">剩的錢</field>
+                                  </block>
+                                </value>
+                                <value name="B">
+                                  <shadow type="math_number">
+                                    <field name="NUM">1</field>
+                                  </shadow>
+                                  <block type="lists_getIndex" id="pwSsSLD#84FE6)s@id(R">
+                                    <mutation statement="false" at="true"></mutation>
+                                    <field name="MODE">GET</field>
+                                    <field name="WHERE">FROM_START</field>
+                                    <value name="VALUE">
+                                      <block type="variables_get" id="%qD2qBr-/ON{^jTq*nou">
+                                        <field name="VAR" id="MH_jKLJ!9ss~_*Tnk8.+">商品價格(排序後)</field>
+                                      </block>
+                                    </value>
+                                    <value name="AT">
+                                      <block type="variables_get" id="zGy,AReQ*UjrcHF4UW9;">
+                                        <field name="VAR" id="W=t8V}^drz5K@5%YCEx1">a</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="math_change" id="nA-Jjuy@-a9LtB^O=mgu">
+                                <field name="VAR" id="Ox8Ck0rVwZSQIo0}|xH.">可買數</field>
+                                <value name="DELTA">
+                                  <shadow type="math_number" id="gI@n]*KLBlVH51_k!r-5">
+                                    <field name="NUM">1</field>
+                                  </shadow>
+                                </value>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+              </block>
+            </statement>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="looks_say" id="#*C[Z^;j=TBPA3k~?z1^" disabled="true" x="762" y="1413">
+    <value name="TEXT">
+      <block type="variables_get" id="U3IEiTH/z]o,W%E?2;a^">
+        <field name="VAR" id="{262IAXo$+U/*`i5WG_U">剩的錢</field>
+      </block>
+    </value>
+    <next>
+      <block type="looks_say" id="-dk!:km4*kr3(eDYgCtx" disabled="true">
+        <value name="TEXT">
+          <block type="variables_get" id="EQzf{Bg$box41+XPD4QV">
+            <field name="VAR" id="Ox8Ck0rVwZSQIo0}|xH.">可買數</field>
+          </block>
+        </value>
+      </block>
+    </next>
+  </block>
+</xml>
