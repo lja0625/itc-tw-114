@@ -1,0 +1,1254 @@
+<xml xmlns="https://developers.google.com/blockly/xml">
+  <variables>
+    <variable id="y07G8ljJSu`#=$xlyfmv">防</variable>
+    <variable id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</variable>
+    <variable id="Z!hO)YowhD8K@iW~jBT-">攻</variable>
+    <variable id="Wz$Z/syA7V|VXiocqOB4">防 2.0</variable>
+    <variable id="@H:/4|HpN*S{UY%v,ZzJ">清單-攻</variable>
+    <variable id=":4UPO89q.(4YeDc9^5dA">清單-防</variable>
+    <variable id="vex,hO%c[2w:OxOgb3:C">輸出</variable>
+  </variables>
+  <block type="procedures_callnoreturn" id="LQbz9{hb%9jcQ}TY|s?~" x="138" y="37">
+    <mutation name="初始"></mutation>
+    <next>
+      <block type="sensing_askandwait" id="30sM!S=X#YLShAfa||*9">
+        <next>
+          <block type="variables_set" id="h2T{E#z$zatYNJTa^YSE">
+            <field name="VAR" id="Z!hO)YowhD8K@iW~jBT-">攻</field>
+            <value name="VALUE">
+              <block type="sensing_answer" id="#,@dZ^On#+`8vL3T_ocl"></block>
+            </value>
+            <next>
+              <block type="variables_set" id="g8=)fsdK%SXK]xZrVQA=">
+                <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                <value name="VALUE">
+                  <block type="sensing_answer" id="kzhb+B0_n[c_#gtBW=KD"></block>
+                </value>
+                <next>
+                  <block type="sensing_askandwait" id="XN{zUa+(HeJ(9WDYm^J0">
+                    <next>
+                      <block type="variables_set" id="yVhbdeiTA;/Dz|0.een2">
+                        <field name="VAR" id="y07G8ljJSu`#=$xlyfmv">防</field>
+                        <value name="VALUE">
+                          <block type="sensing_answer" id=".wi#!(2KG8;OgoPI^.mH"></block>
+                        </value>
+                        <next>
+                          <block type="variables_set" id="{uI1_,$/FZPIA4N~Mo06">
+                            <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                            <value name="VALUE">
+                              <block type="sensing_answer" id="+V#{LeGANfEuj7gZLVxk"></block>
+                            </value>
+                            <next>
+                              <block type="controls_repeat_ext" id="0C8@huk5BhMjokU|KU@9">
+                                <value name="TIMES">
+                                  <shadow type="math_number" id="XKP0eMnc)rjMy{bP8P9B">
+                                    <field name="NUM">3</field>
+                                  </shadow>
+                                </value>
+                                <statement name="DO">
+                                  <block type="sensing_askandwait" id=".Z!g_F@KIg#Fnr_nLR*3">
+                                    <next>
+                                      <block type="lists_setIndex" id="=M:)AS%H^U2~GG5{6P2b">
+                                        <mutation at="false"></mutation>
+                                        <field name="MODE">INSERT</field>
+                                        <field name="WHERE">LAST</field>
+                                        <value name="LIST">
+                                          <block type="variables_get" id="TE(6K:wH@/5GwJm49th,">
+                                            <field name="VAR" id="@H:/4|HpN*S{UY%v,ZzJ">清單-攻</field>
+                                          </block>
+                                        </value>
+                                        <value name="TO">
+                                          <block type="sensing_answer" id="WyK:?7SOHD?a!f)tk0oD"></block>
+                                        </value>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </statement>
+                                <next>
+                                  <block type="controls_repeat_ext" id=".3d4ZNu|CM]N*x52*ma{">
+                                    <value name="TIMES">
+                                      <shadow type="math_number" id="e5P^UEW(;WAz-wP9C;CG">
+                                        <field name="NUM">3</field>
+                                      </shadow>
+                                    </value>
+                                    <statement name="DO">
+                                      <block type="sensing_askandwait" id="|9;~EUmt!f^u3C|]9y)Y">
+                                        <next>
+                                          <block type="lists_setIndex" id="6LJ+YFS6btqFnovJ`hdr">
+                                            <mutation at="false"></mutation>
+                                            <field name="MODE">INSERT</field>
+                                            <field name="WHERE">LAST</field>
+                                            <value name="LIST">
+                                              <block type="variables_get" id="+6):%m:@5)=WPO)?-z1+">
+                                                <field name="VAR" id=":4UPO89q.(4YeDc9^5dA">清單-防</field>
+                                              </block>
+                                            </value>
+                                            <value name="TO">
+                                              <block type="sensing_answer" id="{[I=!Hs!/}6[#9|d1N5O"></block>
+                                            </value>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </statement>
+                                    <next>
+                                      <block type="procedures_callnoreturn" id="Au8y/H5O5xKQX/d8rAJi">
+                                        <mutation name="方法1"></mutation>
+                                        <next>
+                                          <block type="controls_if" id="gOA%!aPY}KUo_-KP.Bw.">
+                                            <mutation else="1"></mutation>
+                                            <value name="IF0">
+                                              <block type="logic_compare" id="aLo2GzH;W|^O:|YcN^^l">
+                                                <field name="OP">NEQ</field>
+                                                <value name="A">
+                                                  <block type="variables_get" id="lp0WB^GDJAvVH_XpVoqr">
+                                                    <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                                                  </block>
+                                                </value>
+                                                <value name="B">
+                                                  <block type="variables_get" id="|l}nohd_3,SlxZ|VJOvd">
+                                                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </value>
+                                            <statement name="DO0">
+                                              <block type="variables_set" id="vR@iJ!ra%y,GOcZfd`Gc">
+                                                <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                                                <value name="VALUE">
+                                                  <block type="variables_get" id="moKd2WP2,AJ]cv{y,_c+">
+                                                    <field name="VAR" id="Z!hO)YowhD8K@iW~jBT-">攻</field>
+                                                  </block>
+                                                </value>
+                                                <next>
+                                                  <block type="variables_set" id="2TD96.MjH4%;#5GTo;pn">
+                                                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                                                    <value name="VALUE">
+                                                      <block type="variables_get" id="4wZ_Y$q5y2[~`Q6#?tR3">
+                                                        <field name="VAR" id="y07G8ljJSu`#=$xlyfmv">防</field>
+                                                      </block>
+                                                    </value>
+                                                    <next>
+                                                      <block type="procedures_callnoreturn" id="JFb@o:~R/VA`YN=]v1?*">
+                                                        <mutation name="方法2"></mutation>
+                                                        <next>
+                                                          <block type="controls_if" id="Hh#:,+h3JxBs+suo/[w~">
+                                                            <mutation else="1"></mutation>
+                                                            <value name="IF0">
+                                                              <block type="logic_compare" id="=|ja%xw7pooN60;~fLng">
+                                                                <field name="OP">NEQ</field>
+                                                                <value name="A">
+                                                                  <block type="variables_get" id="FBt7S2)nfVc`f9dl,jG6">
+                                                                    <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                                                                  </block>
+                                                                </value>
+                                                                <value name="B">
+                                                                  <block type="variables_get" id="9gy;}:,G8viz]S{zRaE)">
+                                                                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                                                                  </block>
+                                                                </value>
+                                                              </block>
+                                                            </value>
+                                                            <statement name="DO0">
+                                                              <block type="variables_set" id="C4_lmpA[BrAU:P]6tqf]">
+                                                                <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                                                                <value name="VALUE">
+                                                                  <block type="variables_get" id="ays9-M#HSk3%Hk`=0A5.">
+                                                                    <field name="VAR" id="Z!hO)YowhD8K@iW~jBT-">攻</field>
+                                                                  </block>
+                                                                </value>
+                                                                <next>
+                                                                  <block type="variables_set" id="pn^xIE9Lx9a4m)FKg/W!">
+                                                                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                                                                    <value name="VALUE">
+                                                                      <block type="variables_get" id="lM61T/Z?]f[hvK3F3BpS">
+                                                                        <field name="VAR" id="y07G8ljJSu`#=$xlyfmv">防</field>
+                                                                      </block>
+                                                                    </value>
+                                                                    <next>
+                                                                      <block type="procedures_callnoreturn" id="Lm$Wb~8xB8^]om(M14!I">
+                                                                        <mutation name="方法3"></mutation>
+                                                                        <next>
+                                                                          <block type="controls_if" id="Am`i=:loB_eL.|^|_wZm">
+                                                                            <mutation else="1"></mutation>
+                                                                            <value name="IF0">
+                                                                              <block type="logic_compare" id="PQh3{j}O/tSNRqrY]54N">
+                                                                                <field name="OP">NEQ</field>
+                                                                                <value name="A">
+                                                                                  <block type="variables_get" id="i7,|~H3t_$hT#HI{:kLB">
+                                                                                    <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                                                                                  </block>
+                                                                                </value>
+                                                                                <value name="B">
+                                                                                  <block type="variables_get" id="gGqFs+k@yG!Fr.W_7Y9$">
+                                                                                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                                                                                  </block>
+                                                                                </value>
+                                                                              </block>
+                                                                            </value>
+                                                                            <statement name="DO0">
+                                                                              <block type="variables_set" id="MJ=y]iJ``n%-jm{7ws*s">
+                                                                                <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                                                                                <value name="VALUE">
+                                                                                  <block type="variables_get" id="fs3{.1Hk9OsB*!ClVyp4">
+                                                                                    <field name="VAR" id="Z!hO)YowhD8K@iW~jBT-">攻</field>
+                                                                                  </block>
+                                                                                </value>
+                                                                                <next>
+                                                                                  <block type="variables_set" id="J9,WhthQ~J?c%!+bnMGu">
+                                                                                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                                                                                    <value name="VALUE">
+                                                                                      <block type="variables_get" id="*:{FnZ+s[8d#*@WU1h==">
+                                                                                        <field name="VAR" id="y07G8ljJSu`#=$xlyfmv">防</field>
+                                                                                      </block>
+                                                                                    </value>
+                                                                                    <next>
+                                                                                      <block type="procedures_callnoreturn" id="R~p?nF)x3C!Og(gQPeN%">
+                                                                                        <mutation name="方法4"></mutation>
+                                                                                        <next>
+                                                                                          <block type="controls_if" id="z_VP(ZoG/`QV:grYA@HP">
+                                                                                            <mutation else="1"></mutation>
+                                                                                            <value name="IF0">
+                                                                                              <block type="logic_compare" id="JVxsGv43V;NBqE3=G1*N">
+                                                                                                <field name="OP">NEQ</field>
+                                                                                                <value name="A">
+                                                                                                  <block type="variables_get" id="PC1zYFjq(|lY8*tW@9{M">
+                                                                                                    <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                                                                                                  </block>
+                                                                                                </value>
+                                                                                                <value name="B">
+                                                                                                  <block type="variables_get" id="7LDFe%@bL%QQ!+QV}}zp">
+                                                                                                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                                                                                                  </block>
+                                                                                                </value>
+                                                                                              </block>
+                                                                                            </value>
+                                                                                            <statement name="DO0">
+                                                                                              <block type="variables_set" id="X3$/J178)oL~K#2L`.fb">
+                                                                                                <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                                                                                                <value name="VALUE">
+                                                                                                  <block type="variables_get" id="#qB[QYy9[ApvIn@vpOw`">
+                                                                                                    <field name="VAR" id="Z!hO)YowhD8K@iW~jBT-">攻</field>
+                                                                                                  </block>
+                                                                                                </value>
+                                                                                                <next>
+                                                                                                  <block type="variables_set" id=":fMTEDCyYv)3lhbI+GR!">
+                                                                                                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                                                                                                    <value name="VALUE">
+                                                                                                      <block type="variables_get" id=":70|}X}0=`zUpdj%INiE">
+                                                                                                        <field name="VAR" id="y07G8ljJSu`#=$xlyfmv">防</field>
+                                                                                                      </block>
+                                                                                                    </value>
+                                                                                                    <next>
+                                                                                                      <block type="procedures_callnoreturn" id="3Q~*HRE*U`;Y[](SlHfY">
+                                                                                                        <mutation name="方法5"></mutation>
+                                                                                                        <next>
+                                                                                                          <block type="controls_if" id="V2b/0~c_7FfO$MW!oSah">
+                                                                                                            <mutation else="1"></mutation>
+                                                                                                            <value name="IF0">
+                                                                                                              <block type="logic_compare" id="ld#($.8zg;f;5ucnuLn.">
+                                                                                                                <field name="OP">NEQ</field>
+                                                                                                                <value name="A">
+                                                                                                                  <block type="variables_get" id="P{7]o:Q@645h0f(oKPjD">
+                                                                                                                    <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                                                                                                                  </block>
+                                                                                                                </value>
+                                                                                                                <value name="B">
+                                                                                                                  <block type="variables_get" id="[^_GNS]M4/9n^`kQqdQ)">
+                                                                                                                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                                                                                                                  </block>
+                                                                                                                </value>
+                                                                                                              </block>
+                                                                                                            </value>
+                                                                                                            <statement name="DO0">
+                                                                                                              <block type="variables_set" id="|LEwQ5wmc%!.ox/!g`Gu">
+                                                                                                                <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                                                                                                                <value name="VALUE">
+                                                                                                                  <block type="variables_get" id="KL2-Bo{qUN@9hQ1NxU=|">
+                                                                                                                    <field name="VAR" id="Z!hO)YowhD8K@iW~jBT-">攻</field>
+                                                                                                                  </block>
+                                                                                                                </value>
+                                                                                                                <next>
+                                                                                                                  <block type="variables_set" id="^xVdkS]7b{_hx;,^anPQ">
+                                                                                                                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                                                                                                                    <value name="VALUE">
+                                                                                                                      <block type="variables_get" id="U3sQ?U]z!2JV63}!la8E">
+                                                                                                                        <field name="VAR" id="y07G8ljJSu`#=$xlyfmv">防</field>
+                                                                                                                      </block>
+                                                                                                                    </value>
+                                                                                                                    <next>
+                                                                                                                      <block type="procedures_callnoreturn" id="@C_lNpbryXFAXrR2FV+Y">
+                                                                                                                        <mutation name="方法6"></mutation>
+                                                                                                                        <next>
+                                                                                                                          <block type="controls_if" id="y6ccgVLb/YrV;m2QBqfT">
+                                                                                                                            <mutation else="1"></mutation>
+                                                                                                                            <value name="IF0">
+                                                                                                                              <block type="logic_compare" id="/@sb+}OKzEA!Aynr6gSI">
+                                                                                                                                <field name="OP">NEQ</field>
+                                                                                                                                <value name="A">
+                                                                                                                                  <block type="variables_get" id="WUN_G/Ucrg)N@bLMRnk;">
+                                                                                                                                    <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                                                                                                                                  </block>
+                                                                                                                                </value>
+                                                                                                                                <value name="B">
+                                                                                                                                  <block type="variables_get" id="O::?+{$.c6!J~Kc0?R%}">
+                                                                                                                                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                                                                                                                                  </block>
+                                                                                                                                </value>
+                                                                                                                              </block>
+                                                                                                                            </value>
+                                                                                                                            <statement name="DO0">
+                                                                                                                              <block type="variables_set" id="zX:0VutGqjc6wxb;A+0S">
+                                                                                                                                <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                                                                                                                                <value name="VALUE">
+                                                                                                                                  <block type="variables_get" id="dW{9__z;^0gZiSbv2wE.">
+                                                                                                                                    <field name="VAR" id="Z!hO)YowhD8K@iW~jBT-">攻</field>
+                                                                                                                                  </block>
+                                                                                                                                </value>
+                                                                                                                                <next>
+                                                                                                                                  <block type="variables_set" id="KcQf}m-)aV2-^1dxIv5i">
+                                                                                                                                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                                                                                                                                    <value name="VALUE">
+                                                                                                                                      <block type="variables_get" id="Yi-V{L~mQam$g4OOt5m*">
+                                                                                                                                        <field name="VAR" id="y07G8ljJSu`#=$xlyfmv">防</field>
+                                                                                                                                      </block>
+                                                                                                                                    </value>
+                                                                                                                                    <next>
+                                                                                                                                      <block type="procedures_callnoreturn" id="LI?#NfP:ZMu;KX!%P=0M">
+                                                                                                                                        <mutation name="方法7"></mutation>
+                                                                                                                                        <next>
+                                                                                                                                          <block type="controls_if" id="GEUH#gSZ6,0%!oeZ)t)Y">
+                                                                                                                                            <mutation else="1"></mutation>
+                                                                                                                                            <value name="IF0">
+                                                                                                                                              <block type="logic_compare" id="o+QndJQ:1?`B/Mi1}/CN">
+                                                                                                                                                <field name="OP">NEQ</field>
+                                                                                                                                                <value name="A">
+                                                                                                                                                  <block type="variables_get" id="o2eSBx=h!kpgrd/0{@GI">
+                                                                                                                                                    <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                                                                                                                                                  </block>
+                                                                                                                                                </value>
+                                                                                                                                                <value name="B">
+                                                                                                                                                  <block type="variables_get" id="olY.cww~K3Ze%]uMa,LO">
+                                                                                                                                                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                                                                                                                                                  </block>
+                                                                                                                                                </value>
+                                                                                                                                              </block>
+                                                                                                                                            </value>
+                                                                                                                                            <statement name="DO0">
+                                                                                                                                              <block type="variables_set" id="3i9,UDHOTYt%O]8Og+v.">
+                                                                                                                                                <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                                                                                                                                                <value name="VALUE">
+                                                                                                                                                  <block type="variables_get" id="1Y7c3eM#Nkg|BFdxV6([">
+                                                                                                                                                    <field name="VAR" id="Z!hO)YowhD8K@iW~jBT-">攻</field>
+                                                                                                                                                  </block>
+                                                                                                                                                </value>
+                                                                                                                                                <next>
+                                                                                                                                                  <block type="variables_set" id="QLE@ITbOf-i:[U.RQv[s">
+                                                                                                                                                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                                                                                                                                                    <value name="VALUE">
+                                                                                                                                                      <block type="variables_get" id="DzU4{%fFO;h6Gicba_%y">
+                                                                                                                                                        <field name="VAR" id="y07G8ljJSu`#=$xlyfmv">防</field>
+                                                                                                                                                      </block>
+                                                                                                                                                    </value>
+                                                                                                                                                    <next>
+                                                                                                                                                      <block type="variables_set" id="5xbN3p|_Wx=5@*uY|.If">
+                                                                                                                                                        <field name="VAR" id="vex,hO%c[2w:OxOgb3:C">輸出</field>
+                                                                                                                                                        <value name="VALUE">
+                                                                                                                                                          <block type="text" id="5!~,cb|t9?Z[?RcmMOo{">
+                                                                                                                                                            <field name="TEXT">0</field>
+                                                                                                                                                          </block>
+                                                                                                                                                        </value>
+                                                                                                                                                      </block>
+                                                                                                                                                    </next>
+                                                                                                                                                  </block>
+                                                                                                                                                </next>
+                                                                                                                                              </block>
+                                                                                                                                            </statement>
+                                                                                                                                            <statement name="ELSE">
+                                                                                                                                              <block type="variables_set" id="%`_!{,:efAL5xm@+9T6-">
+                                                                                                                                                <field name="VAR" id="vex,hO%c[2w:OxOgb3:C">輸出</field>
+                                                                                                                                                <value name="VALUE">
+                                                                                                                                                  <block type="text" id="/gDoh^.mXx)x#KJKA,JI">
+                                                                                                                                                    <field name="TEXT">1 2 3</field>
+                                                                                                                                                  </block>
+                                                                                                                                                </value>
+                                                                                                                                              </block>
+                                                                                                                                            </statement>
+                                                                                                                                          </block>
+                                                                                                                                        </next>
+                                                                                                                                      </block>
+                                                                                                                                    </next>
+                                                                                                                                  </block>
+                                                                                                                                </next>
+                                                                                                                              </block>
+                                                                                                                            </statement>
+                                                                                                                            <statement name="ELSE">
+                                                                                                                              <block type="variables_set" id="U*epIVXm$NzzC?8~oY;M">
+                                                                                                                                <field name="VAR" id="vex,hO%c[2w:OxOgb3:C">輸出</field>
+                                                                                                                                <value name="VALUE">
+                                                                                                                                  <block type="text" id=":jS1mMhOSX27iz2,Vt=B">
+                                                                                                                                    <field name="TEXT">2 3</field>
+                                                                                                                                  </block>
+                                                                                                                                </value>
+                                                                                                                              </block>
+                                                                                                                            </statement>
+                                                                                                                          </block>
+                                                                                                                        </next>
+                                                                                                                      </block>
+                                                                                                                    </next>
+                                                                                                                  </block>
+                                                                                                                </next>
+                                                                                                              </block>
+                                                                                                            </statement>
+                                                                                                            <statement name="ELSE">
+                                                                                                              <block type="variables_set" id="-m;a=vR1|M3@HT}u(46w">
+                                                                                                                <field name="VAR" id="vex,hO%c[2w:OxOgb3:C">輸出</field>
+                                                                                                                <value name="VALUE">
+                                                                                                                  <block type="text" id="IDPi}#J^4l,t]tH7,50Q">
+                                                                                                                    <field name="TEXT">1 3</field>
+                                                                                                                  </block>
+                                                                                                                </value>
+                                                                                                              </block>
+                                                                                                            </statement>
+                                                                                                          </block>
+                                                                                                        </next>
+                                                                                                      </block>
+                                                                                                    </next>
+                                                                                                  </block>
+                                                                                                </next>
+                                                                                              </block>
+                                                                                            </statement>
+                                                                                            <statement name="ELSE">
+                                                                                              <block type="variables_set" id="T5!Aw%*cmFPoWbjTQpi,">
+                                                                                                <field name="VAR" id="vex,hO%c[2w:OxOgb3:C">輸出</field>
+                                                                                                <value name="VALUE">
+                                                                                                  <block type="text" id=";#qQaQpgkKVB_H*kFi)W">
+                                                                                                    <field name="TEXT">1 2</field>
+                                                                                                  </block>
+                                                                                                </value>
+                                                                                              </block>
+                                                                                            </statement>
+                                                                                          </block>
+                                                                                        </next>
+                                                                                      </block>
+                                                                                    </next>
+                                                                                  </block>
+                                                                                </next>
+                                                                              </block>
+                                                                            </statement>
+                                                                            <statement name="ELSE">
+                                                                              <block type="variables_set" id="^Ikx#J_Z=uAL~9pI7h*#">
+                                                                                <field name="VAR" id="vex,hO%c[2w:OxOgb3:C">輸出</field>
+                                                                                <value name="VALUE">
+                                                                                  <block type="text" id="aJnI/z$BnkiwtvZ:O~v}">
+                                                                                    <field name="TEXT">3</field>
+                                                                                  </block>
+                                                                                </value>
+                                                                              </block>
+                                                                            </statement>
+                                                                          </block>
+                                                                        </next>
+                                                                      </block>
+                                                                    </next>
+                                                                  </block>
+                                                                </next>
+                                                              </block>
+                                                            </statement>
+                                                            <statement name="ELSE">
+                                                              <block type="variables_set" id="YiZbR3g273G,~Cx~#Qr.">
+                                                                <field name="VAR" id="vex,hO%c[2w:OxOgb3:C">輸出</field>
+                                                                <value name="VALUE">
+                                                                  <block type="text" id="gWxiSNJA~.)hRm2gJAdV">
+                                                                    <field name="TEXT">2</field>
+                                                                  </block>
+                                                                </value>
+                                                              </block>
+                                                            </statement>
+                                                          </block>
+                                                        </next>
+                                                      </block>
+                                                    </next>
+                                                  </block>
+                                                </next>
+                                              </block>
+                                            </statement>
+                                            <statement name="ELSE">
+                                              <block type="variables_set" id="O*mIY1sSOtYAR]JZ-9a[">
+                                                <field name="VAR" id="vex,hO%c[2w:OxOgb3:C">輸出</field>
+                                                <value name="VALUE">
+                                                  <block type="text" id="IUQk_k34rI=TFN_I*!iI">
+                                                    <field name="TEXT">1</field>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </statement>
+                                            <next>
+                                              <block type="looks_say" id="(ye5[q|(,5jg+vZ[+fP/">
+                                                <value name="TEXT">
+                                                  <block type="variables_get" id="-(hD~Dr7.{goo8Oq}O~v">
+                                                    <field name="VAR" id="vex,hO%c[2w:OxOgb3:C">輸出</field>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </next>
+  </block>
+  <block type="procedures_defnoreturn" id="WWE*k~@C!UKJeuS2-Q?-" x="788" y="88">
+    <field name="NAME">初始</field>
+    <comment pinned="false" h="80" w="160">描述此函式...</comment>
+    <statement name="STACK">
+      <block type="variables_set" id="L-GS!:n+s!Hl+Z[Gd3ty">
+        <field name="VAR" id="y07G8ljJSu`#=$xlyfmv">防</field>
+        <value name="VALUE">
+          <block type="math_number" id="h*o$R[q,m$2hzt@Vg4:`">
+            <field name="NUM">0</field>
+          </block>
+        </value>
+        <next>
+          <block type="variables_set" id="Gop0RGf}T`B7d/+/MQsy">
+            <field name="VAR" id="Z!hO)YowhD8K@iW~jBT-">攻</field>
+            <value name="VALUE">
+              <block type="math_number" id="|zRBs,j5/1=k6h:XIO}n">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+            <next>
+              <block type="variables_set" id="73#MqSv^q^9}jXA?qyBc">
+                <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                <value name="VALUE">
+                  <block type="math_number" id="jzPZwgz1!7y+Bt!-Vu@:">
+                    <field name="NUM">0</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set" id="lULsj,IMH/di|YuT16y|">
+                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                    <value name="VALUE">
+                      <block type="math_number" id="2xFpGfUgu)gr0V}7+R,d">
+                        <field name="NUM">0</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="variables_set" id="Xs#W%Zv*kn46ZHs1L(1p">
+                        <field name="VAR" id="@H:/4|HpN*S{UY%v,ZzJ">清單-攻</field>
+                        <value name="VALUE">
+                          <block type="lists_create_with" id="?/erET@K62SrA[77|+K7">
+                            <mutation items="0"></mutation>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="variables_set" id="RpR-tu8itI-EW%H]*a17">
+                            <field name="VAR" id=":4UPO89q.(4YeDc9^5dA">清單-防</field>
+                            <value name="VALUE">
+                              <block type="lists_create_with" id="D-|4beg%HcPT`.2tT+1E">
+                                <mutation items="0"></mutation>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="variables_set" id="yZ,0?0h]fsJ|c{NFbwpH">
+                                <field name="VAR" id="vex,hO%c[2w:OxOgb3:C">輸出</field>
+                                <value name="VALUE">
+                                  <block type="text" id="iQT^s_bu:]XsGji0s~dM">
+                                    <field name="TEXT"></field>
+                                  </block>
+                                </value>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="controls_if" id="CW2d(p|=68`N@tGoNV)G" disabled="true" x="-38" y="137">
+    <statement name="DO0">
+      <block type="looks_say" id=")EOJut$tZD};!Mao@ldi">
+        <value name="TEXT">
+          <block type="variables_get" id="7JNz:Kia]v*efo;I3Ma!">
+            <field name="VAR" id="Z!hO)YowhD8K@iW~jBT-">攻</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <block type="controls_if" id="Q4!EgRa0$n|*R./3:@0T" disabled="true" x="-188" y="313">
+    <statement name="DO0">
+      <block type="looks_say" id="+F:D17b.1k_bls!7-=R`">
+        <value name="TEXT">
+          <block type="variables_get" id="~^jsI3#tZ)/N$KA*]o$M">
+            <field name="VAR" id="y07G8ljJSu`#=$xlyfmv">防</field>
+          </block>
+        </value>
+        <next>
+          <block type="looks_say" id="Axdn5+5DmC8oYjA8Uz3q">
+            <value name="TEXT">
+              <block type="variables_get" id="+xC;mhpa@b4S*N:D#SQq">
+                <field name="VAR" id="@H:/4|HpN*S{UY%v,ZzJ">清單-攻</field>
+              </block>
+            </value>
+            <next>
+              <block type="looks_say" id="rT+j..5-2bi}|sb7ZI}N">
+                <value name="TEXT">
+                  <block type="variables_get" id="HxiNbxc(33l@BVfN56z_">
+                    <field name="VAR" id=":4UPO89q.(4YeDc9^5dA">清單-防</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="[jDL?xtx^uBtKufk[T+Z" x="788" y="413">
+    <field name="NAME">方法1</field>
+    <comment pinned="false" h="80" w="160">描述此函式...</comment>
+    <statement name="STACK">
+      <block type="math_change" id=")s,A0%#n]n54*qsQtrVB">
+        <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+        <value name="DELTA">
+          <shadow type="math_number" id="7+(tpzj5H(fICUk=E}:l">
+            <field name="NUM">1</field>
+          </shadow>
+          <block type="lists_getIndex" id="^mdyul]A1/kGE2G,dGJ5">
+            <mutation statement="false" at="false"></mutation>
+            <field name="MODE">GET</field>
+            <field name="WHERE">FIRST</field>
+            <value name="VALUE">
+              <block type="variables_get" id="T@m=o9nt:xN[?]^UY+X9">
+                <field name="VAR" id="@H:/4|HpN*S{UY%v,ZzJ">清單-攻</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="math_change" id="Ah$^|u5eCS2KShYsCS9B">
+            <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+            <value name="DELTA">
+              <shadow type="math_number">
+                <field name="NUM">1</field>
+              </shadow>
+              <block type="lists_getIndex" id="-%-F~|v|G#g(;iU/3nt6">
+                <mutation statement="false" at="false"></mutation>
+                <field name="MODE">GET</field>
+                <field name="WHERE">FIRST</field>
+                <value name="VALUE">
+                  <block type="variables_get" id="1MnA4Z@`soT88fu+46o5">
+                    <field name="VAR" id=":4UPO89q.(4YeDc9^5dA">清單-防</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="controls_if" id="!l`F`#{04vO,7HwJ:+z$" disabled="true" x="-262" y="512">
+    <statement name="DO0">
+      <block type="looks_say" id="ptN$oB|Vw:AjUNvnc|JN">
+        <value name="TEXT">
+          <block type="variables_get" id="tb,x9fMww4ThdX-cv+u}">
+            <field name="VAR" id="@H:/4|HpN*S{UY%v,ZzJ">清單-攻</field>
+          </block>
+        </value>
+        <next>
+          <block type="looks_say" id="zxzhbe@wr}8AGxS{88DE">
+            <value name="TEXT">
+              <block type="variables_get" id="MRUmEdaJ(y;~o/-O.a2o">
+                <field name="VAR" id=":4UPO89q.(4YeDc9^5dA">清單-防</field>
+              </block>
+            </value>
+            <next>
+              <block type="looks_say" id=";idwm%oBe}.hB1MqfLsj">
+                <value name="TEXT">
+                  <block type="variables_get" id="GdG-F*z[UU5_tNE[G=)=">
+                    <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="looks_say" id=":};PAAuSklw4IX+7;iOK">
+                    <value name="TEXT">
+                      <block type="variables_get" id="To!%pljEY3X?6Dp~tA.w">
+                        <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="{h@lh}qK{SF^5|L}ES_`" x="788" y="538">
+    <field name="NAME">方法2</field>
+    <comment pinned="false" h="80" w="160">描述此函式...</comment>
+    <statement name="STACK">
+      <block type="math_change" id="5gThbm,!{k?iEM8`d/o:">
+        <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+        <value name="DELTA">
+          <shadow type="math_number">
+            <field name="NUM">1</field>
+          </shadow>
+          <block type="lists_getIndex" id="5zYt9A{KFka@[ciBMex%">
+            <mutation statement="false" at="true"></mutation>
+            <field name="MODE">GET</field>
+            <field name="WHERE">FROM_START</field>
+            <value name="VALUE">
+              <block type="variables_get" id="+B8~rxj|d]y(1(O5kxW]">
+                <field name="VAR" id="@H:/4|HpN*S{UY%v,ZzJ">清單-攻</field>
+              </block>
+            </value>
+            <value name="AT">
+              <block type="math_number" id="va5awH{#B_,9ZupY7AtB">
+                <field name="NUM">2</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="math_change" id="{Jl#)Y6YqN*`R@Tm-4+W">
+            <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+            <value name="DELTA">
+              <shadow type="math_number">
+                <field name="NUM">1</field>
+              </shadow>
+              <block type="lists_getIndex" id="-Rzx;u^wAnBi.CMh;]BO">
+                <mutation statement="false" at="true"></mutation>
+                <field name="MODE">GET</field>
+                <field name="WHERE">FROM_START</field>
+                <value name="VALUE">
+                  <block type="variables_get" id="7=T?hJ6zr]Y.[h7H4KaN">
+                    <field name="VAR" id=":4UPO89q.(4YeDc9^5dA">清單-防</field>
+                  </block>
+                </value>
+                <value name="AT">
+                  <block type="math_number" id="#gd-/dRHn42C4/PfQ`sn">
+                    <field name="NUM">2</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="qaUoM56{O1kt8+]Cn)UM" x="788" y="663">
+    <field name="NAME">方法3</field>
+    <comment pinned="false" h="80" w="160">描述此函式...</comment>
+    <statement name="STACK">
+      <block type="math_change" id="]mPqpZ#2z)3/J-5zmLJo">
+        <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+        <value name="DELTA">
+          <shadow type="math_number">
+            <field name="NUM">1</field>
+          </shadow>
+          <block type="lists_getIndex" id="Njhj:!J@lzbB[N?tY#P?">
+            <mutation statement="false" at="true"></mutation>
+            <field name="MODE">GET</field>
+            <field name="WHERE">FROM_START</field>
+            <value name="VALUE">
+              <block type="variables_get" id="$vv3=.Us@rA~kDurR4na">
+                <field name="VAR" id="@H:/4|HpN*S{UY%v,ZzJ">清單-攻</field>
+              </block>
+            </value>
+            <value name="AT">
+              <block type="math_number" id="jQ{YN}a`Pd:QyqVd6Te7">
+                <field name="NUM">3</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="math_change" id="_gCs;iU6pP[|)zC?(py$">
+            <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+            <value name="DELTA">
+              <shadow type="math_number">
+                <field name="NUM">1</field>
+              </shadow>
+              <block type="lists_getIndex" id="m=GKlei[[j7^kW0KP;TI">
+                <mutation statement="false" at="true"></mutation>
+                <field name="MODE">GET</field>
+                <field name="WHERE">FROM_START</field>
+                <value name="VALUE">
+                  <block type="variables_get" id="G/oQ}ujR~iP41nnZLZ,t">
+                    <field name="VAR" id=":4UPO89q.(4YeDc9^5dA">清單-防</field>
+                  </block>
+                </value>
+                <value name="AT">
+                  <block type="math_number" id="AxwJH]l88h%dMkHoYHFn">
+                    <field name="NUM">3</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="4fjBiDm=v#is!/q/(hUG" x="788" y="788">
+    <field name="NAME">方法4</field>
+    <comment pinned="false" h="80" w="160">描述此函式...</comment>
+    <statement name="STACK">
+      <block type="math_change" id="4l.C8V|SVctyFTLM[zaK">
+        <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+        <value name="DELTA">
+          <shadow type="math_number">
+            <field name="NUM">1</field>
+          </shadow>
+          <block type="lists_getIndex" id="79/uy1cD3}?hXQ8J!Ae/">
+            <mutation statement="false" at="false"></mutation>
+            <field name="MODE">GET</field>
+            <field name="WHERE">FIRST</field>
+            <value name="VALUE">
+              <block type="variables_get" id="s]43;~D!vYM(8l(0OHM|">
+                <field name="VAR" id="@H:/4|HpN*S{UY%v,ZzJ">清單-攻</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="math_change" id="Ad([qRd0%2t82]-k@`E)">
+            <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+            <value name="DELTA">
+              <shadow type="math_number">
+                <field name="NUM">1</field>
+              </shadow>
+              <block type="lists_getIndex" id="IXg[{uK%Y40h+L|FT{}9">
+                <mutation statement="false" at="false"></mutation>
+                <field name="MODE">GET</field>
+                <field name="WHERE">FIRST</field>
+                <value name="VALUE">
+                  <block type="variables_get" id="L|DA;jfWK5]%Z4=E{Y%N">
+                    <field name="VAR" id=":4UPO89q.(4YeDc9^5dA">清單-防</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="math_change" id="q{mWjdPgod@|8XDjE:AP">
+                <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                <value name="DELTA">
+                  <shadow type="math_number">
+                    <field name="NUM">1</field>
+                  </shadow>
+                  <block type="lists_getIndex" id="tDZ0%VRt/Jsp+bkqO$6k">
+                    <mutation statement="false" at="true"></mutation>
+                    <field name="MODE">GET</field>
+                    <field name="WHERE">FROM_START</field>
+                    <value name="VALUE">
+                      <block type="variables_get" id="iY]CeQdaSOp+(tS|~+!4">
+                        <field name="VAR" id="@H:/4|HpN*S{UY%v,ZzJ">清單-攻</field>
+                      </block>
+                    </value>
+                    <value name="AT">
+                      <block type="math_number" id="}AIpPE{g-J5{3YIl%+mp">
+                        <field name="NUM">2</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <next>
+                  <block type="math_change" id="JZ@m!L=+L(W`pHeNe]aR">
+                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                    <value name="DELTA">
+                      <shadow type="math_number">
+                        <field name="NUM">1</field>
+                      </shadow>
+                      <block type="lists_getIndex" id="%K#*zUS_+]~```w9-F0[">
+                        <mutation statement="false" at="true"></mutation>
+                        <field name="MODE">GET</field>
+                        <field name="WHERE">FROM_START</field>
+                        <value name="VALUE">
+                          <block type="variables_get" id="DoJ9_;%c5?qJ38}.oQ;%">
+                            <field name="VAR" id=":4UPO89q.(4YeDc9^5dA">清單-防</field>
+                          </block>
+                        </value>
+                        <value name="AT">
+                          <block type="math_number" id="8=7j*#BOqZhz#LyK3^(+">
+                            <field name="NUM">2</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="x+V9Af4Uu*~gYrvMNx8Y" x="788" y="988">
+    <field name="NAME">方法5</field>
+    <comment pinned="false" h="80" w="160">描述此函式...</comment>
+    <statement name="STACK">
+      <block type="math_change" id="xkmUbNxw]xClup~p-9F7">
+        <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+        <value name="DELTA">
+          <shadow type="math_number">
+            <field name="NUM">1</field>
+          </shadow>
+          <block type="lists_getIndex" id="rbi:,VG~xK?_97n*h1!W">
+            <mutation statement="false" at="false"></mutation>
+            <field name="MODE">GET</field>
+            <field name="WHERE">FIRST</field>
+            <value name="VALUE">
+              <block type="variables_get" id="gYB0IG7cbpm*;s:x*M*P">
+                <field name="VAR" id="@H:/4|HpN*S{UY%v,ZzJ">清單-攻</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="math_change" id="9:AfWF?6$71H2G|5*Soe">
+            <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+            <value name="DELTA">
+              <shadow type="math_number">
+                <field name="NUM">1</field>
+              </shadow>
+              <block type="lists_getIndex" id="kpu58x(58.=YEATPD$QF">
+                <mutation statement="false" at="false"></mutation>
+                <field name="MODE">GET</field>
+                <field name="WHERE">FIRST</field>
+                <value name="VALUE">
+                  <block type="variables_get" id="z^LGiEP=#A,.$KX,O@I}">
+                    <field name="VAR" id=":4UPO89q.(4YeDc9^5dA">清單-防</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="math_change" id="K@|V~8(h1/_3IYo5M94]">
+                <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                <value name="DELTA">
+                  <shadow type="math_number">
+                    <field name="NUM">1</field>
+                  </shadow>
+                  <block type="lists_getIndex" id="reOhCLcz]wa?i?|v|FTt">
+                    <mutation statement="false" at="true"></mutation>
+                    <field name="MODE">GET</field>
+                    <field name="WHERE">FROM_START</field>
+                    <value name="VALUE">
+                      <block type="variables_get" id="/*-PR@jHsQWv8Z^0LB6Y">
+                        <field name="VAR" id="@H:/4|HpN*S{UY%v,ZzJ">清單-攻</field>
+                      </block>
+                    </value>
+                    <value name="AT">
+                      <block type="math_number" id="uxm;LHalA4ux7`P_.AS3">
+                        <field name="NUM">3</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <next>
+                  <block type="math_change" id="h1P]f@?l{V8L.yhTY0d^">
+                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                    <value name="DELTA">
+                      <shadow type="math_number">
+                        <field name="NUM">1</field>
+                      </shadow>
+                      <block type="lists_getIndex" id="zbizCQp-)L6%^zOYff$|">
+                        <mutation statement="false" at="true"></mutation>
+                        <field name="MODE">GET</field>
+                        <field name="WHERE">FROM_START</field>
+                        <value name="VALUE">
+                          <block type="variables_get" id="t:PPA^RID?qM)p`,{09N">
+                            <field name="VAR" id=":4UPO89q.(4YeDc9^5dA">清單-防</field>
+                          </block>
+                        </value>
+                        <value name="AT">
+                          <block type="math_number" id="=CoujCJihS:uD*D$/sCe">
+                            <field name="NUM">3</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="b%-e*Hphm!93MBE`M,EL" x="788" y="1187">
+    <field name="NAME">方法6</field>
+    <comment pinned="false" h="80" w="160">描述此函式...</comment>
+    <statement name="STACK">
+      <block type="math_change" id="hv@:bPk9QFPuxbchf^`+">
+        <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+        <value name="DELTA">
+          <shadow type="math_number">
+            <field name="NUM">1</field>
+          </shadow>
+          <block type="lists_getIndex" id="@gm?cczs:7UBTC.)YXmW">
+            <mutation statement="false" at="true"></mutation>
+            <field name="MODE">GET</field>
+            <field name="WHERE">FROM_START</field>
+            <value name="VALUE">
+              <block type="variables_get" id="SGvv36^C(#gcA5nW2)R.">
+                <field name="VAR" id="@H:/4|HpN*S{UY%v,ZzJ">清單-攻</field>
+              </block>
+            </value>
+            <value name="AT">
+              <block type="math_number" id="];h];%pBiUS(b@=x;o[B">
+                <field name="NUM">2</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="math_change" id="5X7]`)a/@Si:BH2in}T]">
+            <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+            <value name="DELTA">
+              <shadow type="math_number">
+                <field name="NUM">1</field>
+              </shadow>
+              <block type="lists_getIndex" id="1%)*g]=p@0ohdxS0L)^2">
+                <mutation statement="false" at="true"></mutation>
+                <field name="MODE">GET</field>
+                <field name="WHERE">FROM_START</field>
+                <value name="VALUE">
+                  <block type="variables_get" id="}HY#L@bqpo?5saf{e_3:">
+                    <field name="VAR" id=":4UPO89q.(4YeDc9^5dA">清單-防</field>
+                  </block>
+                </value>
+                <value name="AT">
+                  <block type="math_number" id="7,$C/o-SxoOJWq,jzKhC">
+                    <field name="NUM">2</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="math_change" id="Ww~95#moy@e~4tyJmHSO">
+                <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                <value name="DELTA">
+                  <shadow type="math_number">
+                    <field name="NUM">1</field>
+                  </shadow>
+                  <block type="lists_getIndex" id="CdTi%*Z#/D#n1hRp.*1B">
+                    <mutation statement="false" at="true"></mutation>
+                    <field name="MODE">GET</field>
+                    <field name="WHERE">FROM_START</field>
+                    <value name="VALUE">
+                      <block type="variables_get" id="S$`(C,h~=2L!R+UN8ttw">
+                        <field name="VAR" id="@H:/4|HpN*S{UY%v,ZzJ">清單-攻</field>
+                      </block>
+                    </value>
+                    <value name="AT">
+                      <block type="math_number" id="p0KVO7z[}FXW:SQ`3DAm">
+                        <field name="NUM">3</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <next>
+                  <block type="math_change" id="Cr5B$0wSKO=*O*QZH9fs">
+                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                    <value name="DELTA">
+                      <shadow type="math_number">
+                        <field name="NUM">1</field>
+                      </shadow>
+                      <block type="lists_getIndex" id="hBJin1mTRQ=aQy(z}$p2">
+                        <mutation statement="false" at="true"></mutation>
+                        <field name="MODE">GET</field>
+                        <field name="WHERE">FROM_START</field>
+                        <value name="VALUE">
+                          <block type="variables_get" id=":;0KJu]~~C7?]u{8yhYP">
+                            <field name="VAR" id=":4UPO89q.(4YeDc9^5dA">清單-防</field>
+                          </block>
+                        </value>
+                        <value name="AT">
+                          <block type="math_number" id="RX6!s8@uA@vGMhx,mL8V">
+                            <field name="NUM">3</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="Fu+=@BBq4O-60NuyYpGZ" x="788" y="1388">
+    <field name="NAME">方法7</field>
+    <comment pinned="false" h="80" w="160">描述此函式...</comment>
+    <statement name="STACK">
+      <block type="math_change" id="/4jQ8iZJ-zfj4aNJ!KQ{">
+        <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+        <value name="DELTA">
+          <shadow type="math_number">
+            <field name="NUM">1</field>
+          </shadow>
+          <block type="lists_getIndex" id="pGG.593!-%c,tb](;:_L">
+            <mutation statement="false" at="false"></mutation>
+            <field name="MODE">GET</field>
+            <field name="WHERE">FIRST</field>
+            <value name="VALUE">
+              <block type="variables_get" id="Hek-U(wxJA)KUvcRsc@7">
+                <field name="VAR" id="@H:/4|HpN*S{UY%v,ZzJ">清單-攻</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="math_change" id="iVN(a-:$sjavP}c.o@4P">
+            <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+            <value name="DELTA">
+              <shadow type="math_number">
+                <field name="NUM">1</field>
+              </shadow>
+              <block type="lists_getIndex" id="O^Jk?$_bhmW)|+LU:!vn">
+                <mutation statement="false" at="false"></mutation>
+                <field name="MODE">GET</field>
+                <field name="WHERE">FIRST</field>
+                <value name="VALUE">
+                  <block type="variables_get" id=".w9nc0FCIK2QPP@JCdSq">
+                    <field name="VAR" id=":4UPO89q.(4YeDc9^5dA">清單-防</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="math_change" id="`0z*LI|nPO?K{Q_F#-M8">
+                <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                <value name="DELTA">
+                  <shadow type="math_number">
+                    <field name="NUM">1</field>
+                  </shadow>
+                  <block type="lists_getIndex" id="4/$p7+Wo9jlKke2Fcbd8">
+                    <mutation statement="false" at="true"></mutation>
+                    <field name="MODE">GET</field>
+                    <field name="WHERE">FROM_START</field>
+                    <value name="VALUE">
+                      <block type="variables_get" id="Wo6)MP:U1WbD~F_KvE.W">
+                        <field name="VAR" id="@H:/4|HpN*S{UY%v,ZzJ">清單-攻</field>
+                      </block>
+                    </value>
+                    <value name="AT">
+                      <block type="math_number" id="G!*?|a90[+sJ.}[f{P6~">
+                        <field name="NUM">2</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <next>
+                  <block type="math_change" id=":ifSpN~fvNFK$e)/@Ld4">
+                    <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                    <value name="DELTA">
+                      <shadow type="math_number">
+                        <field name="NUM">1</field>
+                      </shadow>
+                      <block type="lists_getIndex" id="93mW(!t$)kXHI(H+hxPn">
+                        <mutation statement="false" at="true"></mutation>
+                        <field name="MODE">GET</field>
+                        <field name="WHERE">FROM_START</field>
+                        <value name="VALUE">
+                          <block type="variables_get" id="P{L7{G;K8s:/Vv~~;)+w">
+                            <field name="VAR" id=":4UPO89q.(4YeDc9^5dA">清單-防</field>
+                          </block>
+                        </value>
+                        <value name="AT">
+                          <block type="math_number" id="XI|yhZXte(o2Cfg!{x;H">
+                            <field name="NUM">2</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="math_change" id="#JS#)5g;0h~,g$#FwcV3">
+                        <field name="VAR" id="nEo1Y{(0*.vJGPsTkpW(">攻 2.0</field>
+                        <value name="DELTA">
+                          <shadow type="math_number">
+                            <field name="NUM">1</field>
+                          </shadow>
+                          <block type="lists_getIndex" id="~_]Xrg;;s)}hID2A/q)`">
+                            <mutation statement="false" at="true"></mutation>
+                            <field name="MODE">GET</field>
+                            <field name="WHERE">FROM_START</field>
+                            <value name="VALUE">
+                              <block type="variables_get" id="FY-|z,-5%GbgU1c[p=W0">
+                                <field name="VAR" id="@H:/4|HpN*S{UY%v,ZzJ">清單-攻</field>
+                              </block>
+                            </value>
+                            <value name="AT">
+                              <block type="math_number" id="@ZNaYlv!$EBApew%aMSy">
+                                <field name="NUM">3</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="math_change" id=")M,9^Dv7LT`AR]53).w:">
+                            <field name="VAR" id="Wz$Z/syA7V|VXiocqOB4">防 2.0</field>
+                            <value name="DELTA">
+                              <shadow type="math_number">
+                                <field name="NUM">1</field>
+                              </shadow>
+                              <block type="lists_getIndex" id="EE{.U6Dpd3tpPcOH~tVJ">
+                                <mutation statement="false" at="true"></mutation>
+                                <field name="MODE">GET</field>
+                                <field name="WHERE">FROM_START</field>
+                                <value name="VALUE">
+                                  <block type="variables_get" id="y1%fQ[Oe(VH;mtk6G*aL">
+                                    <field name="VAR" id=":4UPO89q.(4YeDc9^5dA">清單-防</field>
+                                  </block>
+                                </value>
+                                <value name="AT">
+                                  <block type="math_number" id="ayV~`VtzKOT?f/;n|~p6">
+                                    <field name="NUM">3</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>
