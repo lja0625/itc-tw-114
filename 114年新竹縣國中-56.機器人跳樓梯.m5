@@ -1,0 +1,306 @@
+<xml xmlns="https://developers.google.com/blockly/xml">
+  <variables>
+    <variable id="2+R.Q7_=:%=CxRjoaOp3">清單-方法</variable>
+    <variable id="WUB[|GW8U~qe%!]9}C#g">N</variable>
+    <variable id="WTlR}!S;{}-HULeVKYzQ">K</variable>
+    <variable id="5$fT#,gzbY};oIduRtO/">1</variable>
+    <variable id="=A3J_6L],Vv*)v6sW4C_">i</variable>
+  </variables>
+  <block type="procedures_callnoreturn" id="3YQqz,+,NN]Lpk(kklBl" x="363" y="63">
+    <mutation name="初始"></mutation>
+    <next>
+      <block type="sensing_askandwait" id="|Mk_-%66p()5,Pew4^5h">
+        <next>
+          <block type="variables_set" id="5{QZKp`UffoPCaCP-eid">
+            <field name="VAR" id="WUB[|GW8U~qe%!]9}C#g">N</field>
+            <value name="VALUE">
+              <block type="sensing_answer" id="nAkftT8[P9W*4H_|9|c3"></block>
+            </value>
+            <next>
+              <block type="sensing_askandwait" id="CrqyrawCAs$1Nd[=gqfJ">
+                <next>
+                  <block type="variables_set" id="rC,=Ea@J8eNW2F*M:yL7">
+                    <field name="VAR" id="WTlR}!S;{}-HULeVKYzQ">K</field>
+                    <value name="VALUE">
+                      <block type="sensing_answer" id="8+t-?K,l1HBy+=vKs(_J"></block>
+                    </value>
+                    <next>
+                      <block type="lists_setIndex" id="Kqay`)USXwL/o1P;Oc,C">
+                        <mutation at="false"></mutation>
+                        <field name="MODE">INSERT</field>
+                        <field name="WHERE">FIRST</field>
+                        <value name="LIST">
+                          <block type="variables_get" id="OcVtXW~dP/8Z4jS5cwTA">
+                            <field name="VAR" id="2+R.Q7_=:%=CxRjoaOp3">清單-方法</field>
+                          </block>
+                        </value>
+                        <value name="TO">
+                          <block type="math_number" id="@wY7c15F!Q_LF(tdcF%=">
+                            <field name="NUM">1</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="lists_setIndex" id="OPPwwol)o`(jw9BP?@Dc">
+                            <mutation at="false"></mutation>
+                            <field name="MODE">INSERT</field>
+                            <field name="WHERE">FIRST</field>
+                            <value name="LIST">
+                              <block type="variables_get" id="QI{3`5CV3_H^hlDSYU.2">
+                                <field name="VAR" id="2+R.Q7_=:%=CxRjoaOp3">清單-方法</field>
+                              </block>
+                            </value>
+                            <value name="TO">
+                              <block type="math_number" id="OR9cBu16.=c`jF)!M]%k">
+                                <field name="NUM">1</field>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="controls_repeat_ext" id="ZcH[#IcOMQtdGiyn8%:(">
+                                <value name="TIMES">
+                                  <shadow type="math_number" id="ND?n@PaZjO{ve5`eLC-W">
+                                    <field name="NUM">10</field>
+                                  </shadow>
+                                  <block type="math_arithmetic" id="][%4XV5N2)kqcpWUjbD]">
+                                    <field name="OP">MINUS</field>
+                                    <value name="A">
+                                      <shadow type="math_number" id=":GGN|.8w0-hf`E*S~hNO">
+                                        <field name="NUM">1</field>
+                                      </shadow>
+                                      <block type="variables_get" id="07pI6jmf}lO+oD!wgAY0">
+                                        <field name="VAR" id="WUB[|GW8U~qe%!]9}C#g">N</field>
+                                      </block>
+                                    </value>
+                                    <value name="B">
+                                      <shadow type="math_number" id="{nrr},|qejo+`rR8}t:%">
+                                        <field name="NUM">1</field>
+                                      </shadow>
+                                    </value>
+                                  </block>
+                                </value>
+                                <statement name="DO">
+                                  <block type="variables_set" id="`nrd/Q5+l3vnSxAV0!zP">
+                                    <field name="VAR" id="5$fT#,gzbY};oIduRtO/">1</field>
+                                    <value name="VALUE">
+                                      <block type="math_number" id="K_5cf?V$s{-U^q*!sJhZ">
+                                        <field name="NUM">0</field>
+                                      </block>
+                                    </value>
+                                    <next>
+                                      <block type="controls_if" id="d`K?MD=4M*eRt=~-x#9%">
+                                        <mutation else="1"></mutation>
+                                        <value name="IF0">
+                                          <block type="logic_compare" id="h|w0Lh!oh]y%RQmGI%+s">
+                                            <field name="OP">GT</field>
+                                            <value name="A">
+                                              <block type="variables_get" id="nuIV_IY;G35F#bf)y`rK">
+                                                <field name="VAR" id="WTlR}!S;{}-HULeVKYzQ">K</field>
+                                              </block>
+                                            </value>
+                                            <value name="B">
+                                              <block type="lists_length" id="H}}?|pA*JufZd^H7IC.+">
+                                                <value name="VALUE">
+                                                  <block type="variables_get" id="wa=}P*:K|[B;Baa14)eQ">
+                                                    <field name="VAR" id="2+R.Q7_=:%=CxRjoaOp3">清單-方法</field>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                        <statement name="DO0">
+                                          <block type="controls_for" id="H7x.)R}NUx=GrhdJ$+(`">
+                                            <field name="VAR" id="=A3J_6L],Vv*)v6sW4C_">i</field>
+                                            <value name="FROM">
+                                              <shadow type="math_number" id=",~nu@fQ_COrCPIye,.Pd">
+                                                <field name="NUM">1</field>
+                                              </shadow>
+                                            </value>
+                                            <value name="TO">
+                                              <shadow type="math_number" id="$3pP:*TDZSr.8kYRXN*9">
+                                                <field name="NUM">10</field>
+                                              </shadow>
+                                              <block type="lists_length" id="bFgly|=_OEQ]~60F:xbI">
+                                                <value name="VALUE">
+                                                  <block type="variables_get" id="zDf}`#:uINLOSFD$DH,V">
+                                                    <field name="VAR" id="2+R.Q7_=:%=CxRjoaOp3">清單-方法</field>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </value>
+                                            <value name="BY">
+                                              <shadow type="math_number" id="nO_E;!$5_CV(8kQ+o(}w">
+                                                <field name="NUM">1</field>
+                                              </shadow>
+                                            </value>
+                                            <statement name="DO">
+                                              <block type="math_change" id="in=B88%8Sdzgkp*:.2mr">
+                                                <field name="VAR" id="5$fT#,gzbY};oIduRtO/">1</field>
+                                                <value name="DELTA">
+                                                  <shadow type="math_number">
+                                                    <field name="NUM">1</field>
+                                                  </shadow>
+                                                  <block type="lists_getIndex" id=")Y=+`V#{NKRCgr=`k.z^">
+                                                    <mutation statement="false" at="true"></mutation>
+                                                    <field name="MODE">GET</field>
+                                                    <field name="WHERE">FROM_START</field>
+                                                    <value name="VALUE">
+                                                      <block type="variables_get" id="=4BFnNC}%qdEepHR.!wb">
+                                                        <field name="VAR" id="2+R.Q7_=:%=CxRjoaOp3">清單-方法</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="AT">
+                                                      <block type="variables_get" id="H9tF={VyY5OMg_4h*.=%">
+                                                        <field name="VAR" id="=A3J_6L],Vv*)v6sW4C_">i</field>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </statement>
+                                          </block>
+                                        </statement>
+                                        <statement name="ELSE">
+                                          <block type="controls_for" id="ekuOMqvTLXWcn8d~z,@~">
+                                            <field name="VAR" id="=A3J_6L],Vv*)v6sW4C_">i</field>
+                                            <value name="FROM">
+                                              <shadow type="math_number" id="L3r#x-DMA)juxI~0Uc/l">
+                                                <field name="NUM">1</field>
+                                              </shadow>
+                                            </value>
+                                            <value name="TO">
+                                              <shadow type="math_number">
+                                                <field name="NUM">10</field>
+                                              </shadow>
+                                              <block type="variables_get" id="-m}d9W/Uj@*X8t;@:@!i">
+                                                <field name="VAR" id="WTlR}!S;{}-HULeVKYzQ">K</field>
+                                              </block>
+                                            </value>
+                                            <value name="BY">
+                                              <shadow type="math_number" id="y=U!%4p5s$]VbCtBl0;h">
+                                                <field name="NUM">1</field>
+                                              </shadow>
+                                            </value>
+                                            <statement name="DO">
+                                              <block type="math_change" id="Etnt7}*0YI(i}X/jm@TD">
+                                                <field name="VAR" id="5$fT#,gzbY};oIduRtO/">1</field>
+                                                <value name="DELTA">
+                                                  <shadow type="math_number">
+                                                    <field name="NUM">1</field>
+                                                  </shadow>
+                                                  <block type="lists_getIndex" id="7i^-SwTwTHTz3zUya{]x">
+                                                    <mutation statement="false" at="true"></mutation>
+                                                    <field name="MODE">GET</field>
+                                                    <field name="WHERE">FROM_START</field>
+                                                    <value name="VALUE">
+                                                      <block type="variables_get" id="`_zESnV:Uz`c1iJRk5$5">
+                                                        <field name="VAR" id="2+R.Q7_=:%=CxRjoaOp3">清單-方法</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="AT">
+                                                      <block type="variables_get" id="QeSU,`J=/P:WeRc-iKg$">
+                                                        <field name="VAR" id="=A3J_6L],Vv*)v6sW4C_">i</field>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </statement>
+                                          </block>
+                                        </statement>
+                                        <next>
+                                          <block type="lists_setIndex" id="WDR?S`e1{!]f#I.S@/Jp">
+                                            <mutation at="false"></mutation>
+                                            <field name="MODE">INSERT</field>
+                                            <field name="WHERE">FIRST</field>
+                                            <value name="LIST">
+                                              <block type="variables_get" id="=rfIQwS]F|03S2(UZ,V1">
+                                                <field name="VAR" id="2+R.Q7_=:%=CxRjoaOp3">清單-方法</field>
+                                              </block>
+                                            </value>
+                                            <value name="TO">
+                                              <block type="variables_get" id="AsP0e,}5Tp_ZJb`D7N25">
+                                                <field name="VAR" id="5$fT#,gzbY};oIduRtO/">1</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </statement>
+                                <next>
+                                  <block type="looks_say" id="r,Ql.a[*w(HLwYZiF5.S">
+                                    <value name="TEXT">
+                                      <block type="lists_getIndex" id="H+Y4fZYlkh7H%/Ew_6kJ">
+                                        <mutation statement="false" at="false"></mutation>
+                                        <field name="MODE">GET</field>
+                                        <field name="WHERE">FIRST</field>
+                                        <value name="VALUE">
+                                          <block type="variables_get" id="_3OF)7|o(k=yRa+)gFQc">
+                                            <field name="VAR" id="2+R.Q7_=:%=CxRjoaOp3">清單-方法</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </next>
+  </block>
+  <block type="procedures_defnoreturn" id="03).CigmB]O/hd:O975}" x="762" y="88">
+    <field name="NAME">初始</field>
+    <comment pinned="false" h="80" w="160">描述此函式...</comment>
+    <statement name="STACK">
+      <block type="variables_set" id="^+gp=YBI5S}.|Rc*?N|)">
+        <field name="VAR" id="2+R.Q7_=:%=CxRjoaOp3">清單-方法</field>
+        <value name="VALUE">
+          <block type="lists_create_with" id="UHt/cWeFjd2J!%_p.zlU">
+            <mutation items="0"></mutation>
+          </block>
+        </value>
+        <next>
+          <block type="variables_set" id="`Ff63yG*ZaR{8eU)Ic~~">
+            <field name="VAR" id="WUB[|GW8U~qe%!]9}C#g">N</field>
+            <value name="VALUE">
+              <block type="math_number" id="m]M}wS82}Pg*q(qI+3g.">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+            <next>
+              <block type="variables_set" id=":[8_KCx07k];R80M:pjc">
+                <field name="VAR" id="WTlR}!S;{}-HULeVKYzQ">K</field>
+                <value name="VALUE">
+                  <block type="math_number" id="*(K+9G}Z~viWK3L@^5P3">
+                    <field name="NUM">0</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set" id="#%048_NNJHA(tGYRhG}R">
+                    <field name="VAR" id="5$fT#,gzbY};oIduRtO/">1</field>
+                    <value name="VALUE">
+                      <block type="math_number" id=",k(#pzwFkCx3eJ`Z|;G*">
+                        <field name="NUM">0</field>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>
